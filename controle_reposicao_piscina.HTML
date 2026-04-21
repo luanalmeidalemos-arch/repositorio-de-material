@@ -1,0 +1,324 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary)}
+h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.header{padding:1rem 0 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.title-block h1{font-size:18px;font-weight:500;margin-bottom:2px}
+.title-block p{font-size:13px;color:var(--color-text-secondary)}
+.mes-nav{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500}
+.mes-nav button{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:4px 10px;cursor:pointer;font-size:13px;color:var(--color-text-primary)}
+.mes-nav button:hover{background:var(--color-background-primary)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem}
+.controls input,.controls select{font-size:13px;padding:6px 10px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);height:34px}
+.controls input{min-width:160px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:transparent;color:var(--color-text-primary);cursor:pointer;font-size:13px;height:34px}
+.btn:hover{background:var(--color-background-secondary)}
+.btn.primary{background:#1D9E75;color:#fff;border-color:#0F6E56}
+.btn.primary:hover{background:#0F6E56}
+.btn.danger{color:#A32D2D;border-color:#F09595}
+.btn.danger:hover{background:var(--color-background-secondary)}
+.resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:1.25rem}
+.card-resumo{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 14px}
+.card-resumo .label{font-size:12px;color:var(--color-text-secondary);margin-bottom:4px}
+.card-resumo .valor{font-size:20px;font-weight:500}
+.tabela-wrap{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:auto;margin-bottom:1rem}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
+thead th{background:var(--color-background-secondary);padding:9px 12px;text-align:left;font-weight:500;font-size:12px;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-tertiary);white-space:nowrap}
+tbody tr{border-bottom:0.5px solid var(--color-border-tertiary)}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:var(--color-background-secondary)}
+tbody td{padding:8px 12px;vertical-align:middle}
+.qtd-input{width:70px;padding:4px 8px;border:0.5px solid var(--color-border-tertiary);border-radius:6px;background:var(--color-background-primary);color:var(--color-text-primary);font-size:13px;text-align:center}
+.qtd-input:focus{border-color:#1D9E75;outline:none}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:500}
+.badge.entregue{background:#EAF3DE;color:#3B6D11}
+.badge.pendente{background:#FAEEDA;color:#633806}
+.badge.nenhum{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.entrega-btn{padding:4px 10px;border:0.5px solid #9FE1CB;border-radius:6px;background:transparent;color:#0F6E56;cursor:pointer;font-size:12px}
+.entrega-btn.entregue{background:#EAF3DE;border-color:#5DCAA5}
+.entrega-btn:hover{background:#EAF3DE}
+.row-posto td:first-child{font-weight:500}
+.posto-label{display:flex;align-items:center;gap:6px}
+.posto-dot{width:8px;height:8px;border-radius:50%;background:#1D9E75;flex-shrink:0}
+.empty{text-align:center;padding:2rem;color:var(--color-text-secondary);font-size:14px}
+.section-sep{background:var(--color-background-secondary)!important}
+.section-sep td{padding:5px 12px;font-size:11px;font-weight:500;color:var(--color-text-secondary);letter-spacing:.04em;text-transform:uppercase;border-bottom:0.5px solid var(--color-border-tertiary)}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:100;align-items:center;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.5rem;min-width:320px;max-width:440px;width:90%}
+.modal h3{font-size:16px;font-weight:500;margin-bottom:1rem}
+.form-group{margin-bottom:12px}
+.form-group label{display:block;font-size:13px;color:var(--color-text-secondary);margin-bottom:4px}
+.form-group input,.form-group select{width:100%;padding:7px 10px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:13px}
+.modal-btns{display:flex;justify-content:flex-end;gap:8px;margin-top:1.25rem}
+.del-btn{background:none;border:none;cursor:pointer;color:var(--color-text-secondary);font-size:14px;padding:4px;border-radius:4px}
+.del-btn:hover{color:#A32D2D}
+.nota-cell{font-size:12px;color:var(--color-text-secondary);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.total-entrega{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+</style>
+
+<h2 class="sr-only">Tabela de controle de reposição de materiais por posto de piscina</h2>
+
+<div class="header">
+  <div class="title-block">
+    <h1>Controle de reposição de materiais</h1>
+    <p id="subtitulo">Postos de piscina e limpeza</p>
+  </div>
+  <div class="mes-nav">
+    <button onclick="mudarMes(-1)">&#8592;</button>
+    <span id="mes-label"></span>
+    <button onclick="mudarMes(1)">&#8594;</button>
+  </div>
+</div>
+
+<div class="resumo">
+  <div class="card-resumo"><div class="label">Postos</div><div class="valor" id="r-postos">0</div></div>
+  <div class="card-resumo"><div class="label">Itens registrados</div><div class="valor" id="r-itens">0</div></div>
+  <div class="card-resumo"><div class="label">Entregas pendentes</div><div class="valor" id="r-pendentes">0</div></div>
+  <div class="card-resumo"><div class="label">Entregas feitas</div><div class="valor" id="r-entregues">0</div></div>
+</div>
+
+<div class="controls">
+  <button class="btn primary" onclick="abrirModal('posto')">+ Novo posto</button>
+  <button class="btn" onclick="abrirModal('item')">+ Adicionar material</button>
+  <button class="btn" onclick="gerarRelatorio()">Relatório do mês ↗</button>
+</div>
+
+<div class="tabela-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th style="min-width:140px">Posto</th>
+        <th>Material</th>
+        <th>Qtd. pedida</th>
+        <th>Qtd. entregue</th>
+        <th>Status</th>
+        <th>Obs</th>
+        <th>Data</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="corpo-tabela"></tbody>
+  </table>
+</div>
+
+<div class="modal-bg" id="modal-posto">
+  <div class="modal">
+    <h3>Novo posto</h3>
+    <div class="form-group"><label>Nome do posto</label><input id="in-posto-nome" placeholder="Ex: Piscina do Bloco A" /></div>
+    <div class="form-group"><label>Responsável (opcional)</label><input id="in-posto-resp" placeholder="Nome do guardião" /></div>
+    <div class="modal-btns">
+      <button class="btn" onclick="fecharModal('modal-posto')">Cancelar</button>
+      <button class="btn primary" onclick="salvarPosto()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-item">
+  <div class="modal">
+    <h3>Adicionar material</h3>
+    <div class="form-group"><label>Posto</label><select id="in-item-posto"></select></div>
+    <div class="form-group"><label>Material</label><input id="in-item-mat" placeholder="Ex: Cloro granulado, Vassoura..." /></div>
+    <div class="form-group"><label>Quantidade pedida</label><input id="in-item-qtd" type="number" min="1" value="1" /></div>
+    <div class="form-group"><label>Observação (opcional)</label><input id="in-item-obs" placeholder="Detalhe ou urgência..." /></div>
+    <div class="modal-btns">
+      <button class="btn" onclick="fecharModal('modal-item')">Cancelar</button>
+      <button class="btn primary" onclick="salvarItem()">Adicionar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-relatorio">
+  <div class="modal" style="max-width:520px">
+    <h3>Relatório — <span id="rel-mes-label"></span></h3>
+    <div id="rel-corpo" style="font-size:13px;line-height:1.8;max-height:60vh;overflow-y:auto;padding-right:4px"></div>
+    <div class="modal-btns">
+      <button class="btn" onclick="fecharModal('modal-relatorio')">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+let hoje = new Date();
+let mesAtual = hoje.getMonth();
+let anoAtual = hoje.getFullYear();
+
+function chave(){return `piscina_${anoAtual}_${mesAtual}`}
+
+function carregar(){
+  try{
+    const raw = localStorage.getItem(chave());
+    return raw ? JSON.parse(raw) : {postos:[],itens:[]};
+  }catch(e){return {postos:[],itens:[]};}
+}
+
+function salvar(dados){
+  try{localStorage.setItem(chave(),JSON.stringify(dados));}catch(e){}
+}
+
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+
+function mudarMes(d){
+  mesAtual += d;
+  if(mesAtual>11){mesAtual=0;anoAtual++;}
+  if(mesAtual<0){mesAtual=11;anoAtual--;}
+  renderizar();
+}
+
+function abrirModal(tipo){
+  if(tipo==='item'){
+    const dados = carregar();
+    const sel = document.getElementById('in-item-posto');
+    sel.innerHTML = dados.postos.length
+      ? dados.postos.map(p=>`<option value="${p.id}">${p.nome}</option>`).join('')
+      : '<option value="">— Nenhum posto cadastrado —</option>';
+  }
+  document.getElementById('modal-'+tipo).classList.add('open');
+}
+
+function fecharModal(id){document.getElementById(id).classList.remove('open');}
+
+function salvarPosto(){
+  const nome = document.getElementById('in-posto-nome').value.trim();
+  if(!nome) return;
+  const dados = carregar();
+  dados.postos.push({id:uid(),nome,resp:document.getElementById('in-posto-resp').value.trim()});
+  salvar(dados);
+  document.getElementById('in-posto-nome').value='';
+  document.getElementById('in-posto-resp').value='';
+  fecharModal('modal-posto');
+  renderizar();
+}
+
+function salvarItem(){
+  const postoId = document.getElementById('in-item-posto').value;
+  const mat = document.getElementById('in-item-mat').value.trim();
+  const qtd = parseInt(document.getElementById('in-item-qtd').value)||1;
+  const obs = document.getElementById('in-item-obs').value.trim();
+  if(!postoId||!mat) return;
+  const dados = carregar();
+  dados.itens.push({id:uid(),postoId,mat,qtd,entregue:0,obs,data:new Date().toLocaleDateString('pt-BR'),status:'pendente'});
+  salvar(dados);
+  document.getElementById('in-item-mat').value='';
+  document.getElementById('in-item-qtd').value='1';
+  document.getElementById('in-item-obs').value='';
+  fecharModal('modal-item');
+  renderizar();
+}
+
+function atualizarEntregue(itemId, val){
+  const dados = carregar();
+  const it = dados.itens.find(i=>i.id===itemId);
+  if(!it) return;
+  const v = parseInt(val)||0;
+  it.entregue = v;
+  it.status = v===0?'pendente':v>=it.qtd?'entregue':'parcial';
+  salvar(dados);
+  renderizar();
+}
+
+function marcarEntregue(itemId){
+  const dados = carregar();
+  const it = dados.itens.find(i=>i.id===itemId);
+  if(!it) return;
+  it.entregue = it.status==='entregue'?0:it.qtd;
+  it.status = it.entregue===it.qtd?'entregue':'pendente';
+  salvar(dados);
+  renderizar();
+}
+
+function deletarItem(itemId){
+  const dados = carregar();
+  dados.itens = dados.itens.filter(i=>i.id!==itemId);
+  salvar(dados);
+  renderizar();
+}
+
+function deletarPosto(postoId){
+  if(!confirm('Remover este posto e todos os seus materiais?')) return;
+  const dados = carregar();
+  dados.postos = dados.postos.filter(p=>p.id!==postoId);
+  dados.itens = dados.itens.filter(i=>i.postoId!==postoId);
+  salvar(dados);
+  renderizar();
+}
+
+function gerarRelatorio(){
+  const dados = carregar();
+  document.getElementById('rel-mes-label').textContent = MESES[mesAtual]+' '+anoAtual;
+  let html = '';
+  if(!dados.postos.length){html='<p style="color:var(--color-text-secondary)">Nenhum posto cadastrado.</p>';}
+  else{
+    dados.postos.forEach(p=>{
+      const itens = dados.itens.filter(i=>i.postoId===p.id);
+      html+=`<div style="margin-bottom:1rem;padding:10px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md)">`;
+      html+=`<div style="font-weight:500;margin-bottom:6px;font-size:14px">&#128205; ${p.nome}${p.resp?' — '+p.resp:''}</div>`;
+      if(!itens.length){html+='<div style="color:var(--color-text-secondary);font-size:12px">Sem materiais registrados.</div>';}
+      else{
+        itens.forEach(it=>{
+          const ok = it.status==='entregue';
+          const par = it.status==='parcial';
+          const ico = ok?'&#10003;':par?'&#9675;':'&#9711;';
+          html+=`<div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:0.5px solid var(--color-border-tertiary)">`;
+          html+=`<span>${ico} ${it.mat}${it.obs?' <em style=\'color:var(--color-text-secondary);font-size:11px\'>('+it.obs+')</em>':''}</span>`;
+          html+=`<span style="font-size:12px;color:var(--color-text-secondary)">${it.entregue||0}/${it.qtd} entregue(s)</span>`;
+          html+=`</div>`;
+        });
+      }
+      html+='</div>';
+    });
+  }
+  document.getElementById('rel-corpo').innerHTML = html;
+  document.getElementById('modal-relatorio').classList.add('open');
+}
+
+function renderizar(){
+  document.getElementById('mes-label').textContent = MESES[mesAtual]+' '+anoAtual;
+  document.getElementById('subtitulo').textContent = 'Postos de piscina e limpeza — '+MESES[mesAtual]+' '+anoAtual;
+  const dados = carregar();
+  const corpo = document.getElementById('corpo-tabela');
+
+  // resumo
+  const totalItens = dados.itens.length;
+  const entregues = dados.itens.filter(i=>i.status==='entregue').length;
+  const pendentes = dados.itens.filter(i=>i.status!=='entregue').length;
+  document.getElementById('r-postos').textContent = dados.postos.length;
+  document.getElementById('r-itens').textContent = totalItens;
+  document.getElementById('r-entregues').textContent = entregues;
+  document.getElementById('r-pendentes').textContent = pendentes;
+
+  if(!dados.postos.length){
+    corpo.innerHTML = `<tr><td colspan="8" class="empty">Nenhum posto cadastrado. Clique em "Novo posto" para começar.</td></tr>`;
+    return;
+  }
+
+  let rows = '';
+  dados.postos.forEach(posto=>{
+    const itens = dados.itens.filter(i=>i.postoId===posto.id);
+    rows += `<tr class="section-sep"><td colspan="8"><span class="posto-dot"></span> ${posto.nome}${posto.resp?' &mdash; <span style=\'font-weight:400\'>'+posto.resp+'</span>':''} <button class="del-btn" title="Remover posto" onclick="deletarPosto('${posto.id}')">&#10005;</button></td></tr>`;
+    if(!itens.length){
+      rows += `<tr><td colspan="8" style="padding:10px 12px;color:var(--color-text-secondary);font-size:12px">Nenhum material registrado para este posto.</td></tr>`;
+    } else {
+      itens.forEach(it=>{
+        const badgeClass = it.status==='entregue'?'entregue':it.status==='parcial'?'pendente':'pendente';
+        const badgeTxt = it.status==='entregue'?'Entregue':it.status==='parcial'?'Parcial':'Pendente';
+        rows += `<tr>
+          <td></td>
+          <td>${it.mat}</td>
+          <td><strong>${it.qtd}</strong></td>
+          <td><input class="qtd-input" type="number" min="0" max="${it.qtd+99}" value="${it.entregue||0}" onchange="atualizarEntregue('${it.id}',this.value)" /></td>
+          <td><span class="badge ${badgeClass}">${badgeTxt}</span></td>
+          <td class="nota-cell" title="${it.obs||''}">${it.obs||'—'}</td>
+          <td style="font-size:12px;color:var(--color-text-secondary);white-space:nowrap">${it.data||'—'}</td>
+          <td><button class="del-btn" onclick="deletarItem('${it.id}')" title="Remover">&#10005;</button></td>
+        </tr>`;
+      });
+    }
+  });
+  corpo.innerHTML = rows;
+}
+
+renderizar();
+</script>
